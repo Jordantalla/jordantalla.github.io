@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://formspree.io; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https://formspree.io">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Durcissement d&#x27;un serveur Linux selon l&#x27;ANSSI · Jordan Mukam Talla</title>
+  
+  
+  <meta name="description" content="Mise en œuvre et automatisation des bonnes pratiques de sécurisation d&#x27;un serveur Linux selon les recommandations de l&#x27;ANSSI.">
+  <meta property="og:title" content="Durcissement d&#x27;un serveur Linux selon l&#x27;ANSSI">
+  <meta property="og:description" content="Mise en œuvre et automatisation des bonnes pratiques de sécurisation d&#x27;un serveur Linux selon les recommandations de l&#x27;ANSSI.">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jordan Mukam Talla">
+  <meta property="og:url" content="https://jordantalla.github.io/laboratoire/durcissement-dun-serveur-linux-selon-lanssi/">
+  <meta property="og:locale" content="fr_FR">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jordantalla.github.io/laboratoire/durcissement-dun-serveur-linux-selon-lanssi/">
+  
+  <meta name="theme-color" content="#0A0A0C">
+  <link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="stylesheet" href="/static/css/prose.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0A0C'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23DC2626'/%3E%3C/svg%3E">
+  
+</head>
+<body data-mermaid="">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>Jordan Mukam Talla</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          
+          <li><a class="nav__link" href="/a-propos/" ><span class="mono">01</span>À propos</a></li>
+          
+          <li><a class="nav__link" href="/competences/" ><span class="mono">02</span>Compétences</a></li>
+          
+          <li><a class="nav__link" href="/projets/" ><span class="mono">03</span>Projets</a></li>
+          
+          <li><a class="nav__link" href="/laboratoire/" aria-current=page><span class="mono">04</span>Laboratoire</a></li>
+          
+          <li><a class="nav__link" href="/publications/" ><span class="mono">05</span>Publications</a></li>
+          
+          <li><a class="nav__link" href="/contact/" ><span class="mono">06</span>Contact</a></li>
+          
+        </ul>
+      </nav>
+      <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog" aria-controls="palette" aria-label="Rechercher (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="search-trigger__label">Rechercher</span><span class="kbd" aria-hidden="true">Ctrl K</span>
+      </button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    
+<header class="page-head hero--grid"><div class="wrap">
+  <nav class="breadcrumb mono" aria-label="Fil d'Ariane"><a href="/laboratoire/">Laboratoire</a><span aria-hidden="true">/</span><span>Durcissement d&#x27;un serveur Linux selon l&#x27;ANSSI</span></nav>
+  
+  <h1>Durcissement d&#x27;un serveur Linux selon l&#x27;ANSSI</h1>
+  <p class="page-head__lead">Mise en œuvre et automatisation des bonnes pratiques de sécurisation d&#x27;un serveur Linux selon les recommandations de l&#x27;ANSSI.</p>
+  <div class="article-meta mono">
+    <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
+    <span>15 décembre 2026</span>
+    <span>Linux</span>
+    <span>1 min de lecture</span>
+  </div>
+  <ul class="tags mt-4"><li><a class="tag" href="/competences/administration-et-durcissement-linux/">Administration et durcissement Linux</a></li><li><a class="tag" href="/competences/automatisation/">Automatisation</a></li></ul>
+</div></header>
+<div class="wrap pad-y"><div class="empty-panel"><span class="mono empty-panel__k">En cours de rédaction</span><h2>Compte rendu à venir</h2><p class="muted">Le détail de la démarche, des configurations et des résultats sera publié ici.</p></div></div>
+
+<section class="section section--alt" aria-labelledby="h-related"><div class="wrap">
+  <div class="section-head"><h2 id="h-related"><span class="mono">+</span>Autres expérimentations</h2></div>
+  <ul class="card-grid"><li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">01</span>
+      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
+    </div>
+    <h3 class="card__title"><a href="/laboratoire/architecture-reseau-securisee-sur-microsoft-azure/">Architecture réseau sécurisée sur Microsoft Azure</a></h3>
+    <p class="card__text">Conception et sécurisation d&#x27;une architecture réseau cloud sur Microsoft Azure : segmentation, contrôle des accès et règles de filtrage.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/microsoft-azure/">Microsoft Azure</a></li><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/architectures-reseaux/">Architectures réseaux</a></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Microsoft Azure</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+</ul>
+</div></section>
+
+
+<section class="cta-band" aria-labelledby="h-cta"><div class="wrap cta-band__inner">
+  <div><h2 id="h-cta">Un projet, une opportunité, une question ?</h2><p class="muted">Ouvert aux opportunités et collaborations en cybersécurité / GRC</p></div>
+  <div class="btn-row"><a class="btn btn--primary" href="/contact/">Me contacter</a><a class="btn" href="https://www.linkedin.com/in/jordan-mukam-talla" rel="me noopener" target="_blank">LinkedIn</a></div>
+</div></section>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>© 2026 Jordan Mukam Talla</span>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/jordan-mukam-talla" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/Jordantalla" rel="me noopener" target="_blank">GitHub</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        
+      </ul>
+    </div>
+  </footer>
+
+  <dialog class="palette" id="palette" aria-label="Recherche" data-index="/recherche.json">
+    <div class="palette__box">
+      <label for="palette-input" class="visually-hidden">Rechercher un projet, une compétence ou un article</label>
+      <input id="palette-input" class="palette__input" type="search" placeholder="Rechercher un projet, une compétence, un article…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-results">
+      <ul id="palette-results" class="palette__results" role="listbox" aria-label="Résultats"></ul>
+      <div class="palette__foot mono"><span>↑ ↓ naviguer</span><span>Entrée ouvrir</span><span>Échap fermer</span></div>
+    </div>
+  </dialog>
+  <script src="/static/js/site.js" defer></script>
+</body>
+</html>

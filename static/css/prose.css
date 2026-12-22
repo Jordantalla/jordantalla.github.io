@@ -1,0 +1,37 @@
+/* Typographie de lecture longue et coloration syntaxique (site public et aperçu admin). */
+.prose { font-size: 1.0625rem; line-height: 1.75; color: var(--text-prose); }
+.prose > * + * { margin-top: var(--s-4); }
+.prose p { margin: 0; }
+.prose h2 { font-size: var(--fs-xl); margin-top: var(--s-7); color: var(--text); }
+.prose h3 { font-size: var(--fs-lg); margin-top: var(--s-6); color: var(--text); }
+.prose h4 { font-size: var(--fs-md); margin-top: var(--s-5); }
+.prose a { color: var(--text); text-decoration-color: var(--brand); }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose ul, .prose ol { padding-left: 1.4rem; margin: 0; }
+.prose li + li { margin-top: var(--s-2); }
+.prose li::marker { color: var(--text-muted); }
+.prose blockquote { margin-inline: 0; padding: var(--s-1) 0 var(--s-1) var(--s-5); border-left: 2px solid var(--brand); color: var(--text-secondary); }
+.prose code { font-family: var(--font-mono); font-size: 0.875em; background: var(--surface); border: var(--bw) solid var(--border); padding: 0.1em 0.35em; border-radius: 3px; }
+.prose pre, .prose .highlight { background: var(--surface-sunken); border: var(--bw) solid var(--border); border-radius: var(--radius); overflow-x: auto; }
+.prose pre { padding: var(--s-4) var(--s-5); font-size: var(--fs-sm); line-height: 1.6; }
+.prose .highlight pre { border: 0; margin: 0; background: transparent; }
+.prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.prose table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); display: block; overflow-x: auto; }
+.prose th, .prose td { border-bottom: var(--bw) solid var(--border); padding: var(--s-2) var(--s-3); text-align: left; vertical-align: top; }
+.prose th { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-muted); font-weight: 500; }
+.prose img { border: var(--bw) solid var(--border); border-radius: var(--radius-sm); }
+.prose hr { border: 0; border-top: var(--bw) solid var(--border); margin-block: var(--s-6); }
+.prose pre.mermaid { background: var(--surface); text-align: center; color: var(--text-secondary); }
+
+/* Coloration syntaxique (Pygments, classes courtes) */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .ch, .highlight .cs { color: #71717A; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .kt, .highlight .ow { color: #F87171; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .se, .highlight .si, .highlight .sh { color: #86EFAC; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh, .highlight .il { color: #FCD34D; }
+.highlight .nf, .highlight .fm, .highlight .nc, .highlight .nn { color: #93C5FD; }
+.highlight .nb, .highlight .bp, .highlight .nd { color: #C4B5FD; }
+.highlight .na, .highlight .nt { color: #FDBA74; }
+.highlight .o, .highlight .p { color: #A1A1AA; }
+.highlight .err { color: inherit; }
+.highlight .gd { color: #FCA5A5; } .highlight .gi { color: #86EFAC; }
+
