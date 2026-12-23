@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://formspree.io; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https://formspree.io">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Déployer une machine virtuelle et une base Azure SQL (travaux pratiques AZ-900) · Jordan Mukam Talla</title>
+  
+  
+  <meta name="description" content="Déploiement guidé d&#x27;une VM Windows Server et d&#x27;une base Azure SQL serverless sur Azure, avec les choix de configuration, de coût et de sécurité associés.">
+  <meta property="og:title" content="Déployer une machine virtuelle et une base Azure SQL (travaux pratiques AZ-900)">
+  <meta property="og:description" content="Déploiement guidé d&#x27;une VM Windows Server et d&#x27;une base Azure SQL serverless sur Azure, avec les choix de configuration, de coût et de sécurité associés.">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jordan Mukam Talla">
+  <meta property="og:url" content="https://jordantalla.github.io/laboratoire/deployer-une-machine-virtuelle-et-une-base-azure-sql-travaux-pratiques-az-900/">
+  <meta property="og:locale" content="fr_FR">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jordantalla.github.io/laboratoire/deployer-une-machine-virtuelle-et-une-base-azure-sql-travaux-pratiques-az-900/">
+  
+  <meta name="theme-color" content="#0A0A0C">
+  <link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="stylesheet" href="/static/css/prose.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0A0C'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23DC2626'/%3E%3C/svg%3E">
+  
+</head>
+<body data-mermaid="">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>Jordan Mukam Talla</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          
+          <li><a class="nav__link" href="/a-propos/" ><span class="mono">01</span>À propos</a></li>
+          
+          <li><a class="nav__link" href="/competences/" ><span class="mono">02</span>Compétences</a></li>
+          
+          <li><a class="nav__link" href="/projets/" ><span class="mono">03</span>Projets</a></li>
+          
+          <li><a class="nav__link" href="/laboratoire/" aria-current=page><span class="mono">04</span>Laboratoire</a></li>
+          
+          <li><a class="nav__link" href="/publications/" ><span class="mono">05</span>Publications</a></li>
+          
+          <li><a class="nav__link" href="/contact/" ><span class="mono">06</span>Contact</a></li>
+          
+        </ul>
+      </nav>
+      <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog" aria-controls="palette" aria-label="Rechercher (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="search-trigger__label">Rechercher</span><span class="kbd" aria-hidden="true">Ctrl K</span>
+      </button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    
+<header class="page-head hero--grid"><div class="wrap">
+  <nav class="breadcrumb mono" aria-label="Fil d'Ariane"><a href="/laboratoire/">Laboratoire</a><span aria-hidden="true">/</span><span>Déployer une machine virtuelle et une base Azure SQL (travaux pratiques AZ-900)</span></nav>
+  
+  <h1>Déployer une machine virtuelle et une base Azure SQL (travaux pratiques AZ-900)</h1>
+  <p class="page-head__lead">Déploiement guidé d&#x27;une VM Windows Server et d&#x27;une base Azure SQL serverless sur Azure, avec les choix de configuration, de coût et de sécurité associés.</p>
+  <div class="article-meta mono">
+    <span class="status status--ok"><span class="status__dot" aria-hidden="true"></span>Terminé</span>
+    <span>23 décembre 2026</span>
+    <span>Microsoft Azure (portail), Windows Server 2025, Azure SQL Database</span>
+    <span>2 min de lecture</span>
+  </div>
+  <ul class="tags mt-4"><li><a class="tag" href="/competences/microsoft-azure/">Microsoft Azure</a></li><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/microsoft-defender-pour-le-cloud/">Microsoft Defender pour le cloud</a></li><li><a class="tag" href="/competences/azure-sql-database/">Azure SQL Database</a></li><li><a class="tag" href="/competences/sql/">SQL</a></li></ul>
+</div></header>
+<div class="wrap reading">
+  <article class="prose"><h2 id="contexte">Contexte</h2>
+<p>Travaux pratiques réalisés sur mon abonnement Azure dans le cadre de la préparation à l'examen
+<strong>AZ-900 (Microsoft Azure Fundamentals)</strong>, pour passer de la théorie du cloud computing à des ressources réelles.</p>
+<h2 id="1-machine-virtuelle-windows-server-17-decembre-2026">1. Machine virtuelle Windows Server (17 décembre 2026)</h2>
+<ul>
+<li>Groupe de ressources dédié et région <strong>France Central</strong>, au plus près des utilisateurs et des données.</li>
+<li>Image <strong>Windows Server 2025 Datacenter: Azure Edition</strong> (x64, génération 2), type de sécurité Standard.</li>
+<li>Taille <strong>Standard_F1as_v7</strong> (1 vCPU, 4 Gio) : un dimensionnement minimal adapté à un TP et maîtrisé en coût.</li>
+<li>Compte administrateur local dédié ; accès d'administration par <strong>RDP (3389)</strong>.</li>
+<li>Déploiement validé via l'assistant « Vérifier + créer ».</li>
+</ul>
+<p><img loading="lazy" alt="Création de la VM sur le portail Azure : France Central, Windows Server 2025, taille Standard_F1as_v7, port RDP 3389 ouvert et avertissement d'Azure sur cette exposition." src="/media/library/2026/12/azure-vm-configuration.png"></p>
+<h2 id="2-base-de-donnees-azure-sql-23-decembre-2026">2. Base de données Azure SQL (23 décembre 2026)</h2>
+<ul>
+<li>Nouveau serveur logique et base SQL dans un groupe de ressources séparé, région France Central.</li>
+<li>Niveau <strong>Usage général – Serverless (Gen5, 1 vCore)</strong>, stockage de 32 Go, <strong>pause automatique après 1 heure</strong>
+  d'inactivité : la facturation du calcul s'arrête quand la base n'est pas utilisée.</li>
+<li>Sauvegardes en stockage <strong>redondant localement</strong>.</li>
+<li><strong>TLS 1.2 minimum</strong>, chiffrement transparent des données (TDE, clé gérée par le service).</li>
+<li>Aucune règle de pare-feu ouverte pour une adresse IP cliente à la création.</li>
+<li>Ressources <strong>étiquetées</strong> (<code>tp: az900</code>) pour retrouver et suivre le coût du TP.</li>
+<li>Base initialisée avec le jeu de données d'exemple fourni par Microsoft.</li>
+</ul>
+<p><img loading="lazy" alt="Récapitulatif de la base Azure SQL : serverless Gen5 1 vCore, 32 Go, sauvegarde redondante localement, TLS 1.2 minimum et chiffrement transparent des données." src="/media/library/2026/12/azure-sql-verification.png"></p>
+<p><img loading="lazy" alt="Vue d'ensemble de la base Azure SQL déployée : en ligne, France Central, serverless Gen5 1 vCore, pause automatique après une heure, étiquette tp : az900." src="/media/library/2026/12/azure-sql-apercu.png"></p>
+<h2 id="points-de-vigilance-securite-retenus">Points de vigilance sécurité retenus</h2>
+<ul>
+<li>L'ouverture du port RDP à toutes les adresses IP n'est acceptable que pour un test court.
+  En situation réelle : restreindre la règle NSG aux adresses connues, ou passer par <strong>Azure Bastion</strong>
+  ou l'accès juste-à-temps de <strong>Microsoft Defender pour le cloud</strong>.</li>
+<li>Pour la base SQL : privilégier l'authentification <strong>Microsoft Entra ID</strong> à l'authentification SQL seule,
+  et un point de terminaison privé plutôt que l'accès public.</li>
+<li>Configurer l'arrêt automatique de la VM et des alertes de coût sur l'abonnement.</li>
+</ul></article>
+  
+  <aside class="reading__aside" aria-labelledby="toc-title">
+    <h2 id="toc-title">Sommaire</h2>
+    <nav class="toc" data-spy>
+      <ol><li><a href="#contexte">Contexte</a></li><li><a href="#1-machine-virtuelle-windows-server-17-decembre-2026">1. Machine virtuelle Windows Server (17 décembre 2026)</a></li><li><a href="#2-base-de-donnees-azure-sql-23-decembre-2026">2. Base de données Azure SQL (23 décembre 2026)</a></li><li><a href="#points-de-vigilance-securite-retenus">Points de vigilance sécurité retenus</a></li></ol>
+    </nav>
+  </aside>
+  
+</div>
+
+
+<section class="section section--alt" aria-labelledby="h-related"><div class="wrap">
+  <div class="section-head"><h2 id="h-related"><span class="mono">+</span>Autres expérimentations</h2></div>
+  <ul class="card-grid"><li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">01</span>
+      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
+    </div>
+    <h3 class="card__title"><a href="/laboratoire/architecture-reseau-securisee-sur-microsoft-azure/">Architecture réseau sécurisée sur Microsoft Azure</a></h3>
+    <p class="card__text">Conception et sécurisation d&#x27;une architecture réseau cloud sur Microsoft Azure : segmentation, contrôle des accès et règles de filtrage.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/microsoft-azure/">Microsoft Azure</a></li><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/architectures-reseaux/">Architectures réseaux</a></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Microsoft Azure</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+<li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">02</span>
+      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
+    </div>
+    <h3 class="card__title"><a href="/laboratoire/durcissement-dun-serveur-linux-selon-lanssi/">Durcissement d&#x27;un serveur Linux selon l&#x27;ANSSI</a></h3>
+    <p class="card__text">Mise en œuvre et automatisation des bonnes pratiques de sécurisation d&#x27;un serveur Linux selon les recommandations de l&#x27;ANSSI.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/administration-et-durcissement-linux/">Administration et durcissement Linux</a></li><li><a class="tag" href="/competences/automatisation/">Automatisation</a></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Linux</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+</ul>
+</div></section>
+
+
+<section class="cta-band" aria-labelledby="h-cta"><div class="wrap cta-band__inner">
+  <div><h2 id="h-cta">Un projet, une opportunité, une question ?</h2><p class="muted">Ouvert aux opportunités et collaborations en cybersécurité / GRC</p></div>
+  <div class="btn-row"><a class="btn btn--primary" href="/contact/">Me contacter</a><a class="btn" href="https://www.linkedin.com/in/jordan-mukam-talla" rel="me noopener" target="_blank">LinkedIn</a></div>
+</div></section>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>© 2026 Jordan Mukam Talla</span>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/jordan-mukam-talla" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/Jordantalla" rel="me noopener" target="_blank">GitHub</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        
+      </ul>
+    </div>
+  </footer>
+
+  <dialog class="palette" id="palette" aria-label="Recherche" data-index="/recherche.json">
+    <div class="palette__box">
+      <label for="palette-input" class="visually-hidden">Rechercher un projet, une compétence ou un article</label>
+      <input id="palette-input" class="palette__input" type="search" placeholder="Rechercher un projet, une compétence, un article…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-results">
+      <ul id="palette-results" class="palette__results" role="listbox" aria-label="Résultats"></ul>
+      <div class="palette__foot mono"><span>↑ ↓ naviguer</span><span>Entrée ouvrir</span><span>Échap fermer</span></div>
+    </div>
+  </dialog>
+  <script src="/static/js/site.js" defer></script>
+</body>
+</html>
