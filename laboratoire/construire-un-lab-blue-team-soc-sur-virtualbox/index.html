@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://formspree.io; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https://formspree.io">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Construire un lab Blue Team / SOC sur VirtualBox · Jordan Mukam Talla</title>
+  
+  
+  <meta name="description" content="Mise en place d&#x27;un laboratoire virtualisé pour s&#x27;exercer à la défense : postes clients Windows et Ubuntu, serveur Windows et machine d&#x27;attaque Kali. Étape actuelle : les machines sont installées.">
+  <meta property="og:title" content="Construire un lab Blue Team / SOC sur VirtualBox">
+  <meta property="og:description" content="Mise en place d&#x27;un laboratoire virtualisé pour s&#x27;exercer à la défense : postes clients Windows et Ubuntu, serveur Windows et machine d&#x27;attaque Kali. Étape actuelle : les machines sont installées.">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jordan Mukam Talla">
+  <meta property="og:url" content="https://jordantalla.github.io/laboratoire/construire-un-lab-blue-team-soc-sur-virtualbox/">
+  <meta property="og:locale" content="fr_FR">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jordantalla.github.io/laboratoire/construire-un-lab-blue-team-soc-sur-virtualbox/">
+  
+  <meta name="theme-color" content="#0A0A0C">
+  <link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="stylesheet" href="/static/css/prose.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0A0C'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23DC2626'/%3E%3C/svg%3E">
+  
+</head>
+<body data-mermaid="/static/vendor/mermaid.min.js">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>Jordan Mukam Talla</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          
+          <li><a class="nav__link" href="/a-propos/" ><span class="mono">01</span>À propos</a></li>
+          
+          <li><a class="nav__link" href="/competences/" ><span class="mono">02</span>Compétences</a></li>
+          
+          <li><a class="nav__link" href="/projets/" ><span class="mono">03</span>Projets</a></li>
+          
+          <li><a class="nav__link" href="/laboratoire/" aria-current=page><span class="mono">04</span>Laboratoire</a></li>
+          
+          <li><a class="nav__link" href="/publications/" ><span class="mono">05</span>Publications</a></li>
+          
+          <li><a class="nav__link" href="/contact/" ><span class="mono">06</span>Contact</a></li>
+          
+        </ul>
+      </nav>
+      <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog" aria-controls="palette" aria-label="Rechercher (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="search-trigger__label">Rechercher</span><span class="kbd" aria-hidden="true">Ctrl K</span>
+      </button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    
+<header class="page-head hero--grid"><div class="wrap">
+  <nav class="breadcrumb mono" aria-label="Fil d'Ariane"><a href="/laboratoire/">Laboratoire</a><span aria-hidden="true">/</span><span>Construire un lab Blue Team / SOC sur VirtualBox</span></nav>
+  
+  <h1>Construire un lab Blue Team / SOC sur VirtualBox</h1>
+  <p class="page-head__lead">Mise en place d&#x27;un laboratoire virtualisé pour s&#x27;exercer à la défense : postes clients Windows et Ubuntu, serveur Windows et machine d&#x27;attaque Kali. Étape actuelle : les machines sont installées.</p>
+  <div class="article-meta mono">
+    <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
+    <span>15 décembre 2026</span>
+    <span>VirtualBox, Windows 10, Windows Server, Ubuntu 22.04, Kali Linux</span>
+    <span>2 min de lecture</span>
+  </div>
+  <ul class="tags mt-4"><li><a class="tag" href="/competences/architectures-reseaux/">Architectures réseaux</a></li><li><a class="tag" href="/competences/administration-et-durcissement-linux/">Administration et durcissement Linux</a></li></ul>
+</div></header>
+<div class="wrap reading">
+  <article class="prose"><h2 id="objectif">Objectif</h2>
+<p>Disposer d'un environnement isolé, sur mon propre poste, pour reproduire des attaques simples depuis une machine
+offensive et apprendre à les <strong>détecter</strong> et à y <strong>répondre</strong> côté défense (Blue Team / SOC).</p>
+<h2 id="ce-qui-est-en-place-12-au-15-decembre-2026">Ce qui est en place (12 au 15 décembre 2026)</h2>
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>Rôle</th>
+<th>Mémoire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10</td>
+<td>poste client</td>
+<td>2 Go</td>
+</tr>
+<tr>
+<td>Ubuntu 22.04</td>
+<td>poste client</td>
+<td>4 Go</td>
+</tr>
+<tr>
+<td>Windows Server</td>
+<td>serveur (futur contrôleur de domaine : à préciser)</td>
+<td>4 Go</td>
+</tr>
+<tr>
+<td>Kali Linux</td>
+<td>machine d'attaque</td>
+<td>3 Go environ</td>
+</tr>
+</tbody>
+</table>
+<p>Les systèmes ont été installés en mode automatisé (installation sans assistance de VirtualBox). Une cinquième
+machine Ubuntu est en cours de préparation. Une première tentative sous VMware Workstation a été abandonnée au
+profit de VirtualBox.</p>
+<h2 id="architecture-actuelle">Architecture actuelle</h2>
+<p>Chaque machine dispose pour l'instant de sa propre carte réseau en <strong>NAT</strong> : elle accède à Internet, mais les
+machines ne peuvent pas encore communiquer entre elles.</p>
+<pre class="mermaid">flowchart TB
+  H[Poste hôte : VirtualBox]
+  H --- W10[Windows 10 : client]
+  H --- U22[Ubuntu 22.04 : client]
+  H --- WS[Windows Server]
+  H --- K[Kali Linux : attaque]
+  W10 -.NAT.-&gt; I((Internet))
+  U22 -.NAT.-&gt; I
+  WS -.NAT.-&gt; I
+  K -.NAT.-&gt; I
+</pre>
+<h2 id="tests-et-detections">Tests et détections</h2>
+<p>À préciser : aucun scénario d'attaque ni aucune détection n'a encore été documenté.</p>
+<h2 id="ce-que-jen-retiens">Ce que j'en retiens</h2>
+<ul>
+<li>Isoler un lab est un choix de sécurité à part entière : tant que les machines sont en NAT séparé, elles sont
+  protégées les unes des autres, mais aucun exercice d'attaque et de détection n'est possible.</li>
+<li>Automatiser les installations fait gagner du temps et rend le lab reproductible.</li>
+</ul>
+<h2 id="prochaines-etapes">Prochaines étapes</h2>
+<ol>
+<li>Placer les machines sur un <strong>réseau interne</strong> dédié, sans accès au réseau domestique</li>
+<li>Configurer le serveur Windows (rôle exact à préciser) et y joindre les postes clients</li>
+<li>Centraliser les journaux dans un outil de supervision (outil à choisir)</li>
+<li>Rejouer des attaques depuis Kali, puis documenter pour chacune ce qui a été détecté et comment</li>
+<li>Prendre des instantanés avant chaque exercice pour revenir à un état propre</li>
+</ol></article>
+  
+  <aside class="reading__aside" aria-labelledby="toc-title">
+    <h2 id="toc-title">Sommaire</h2>
+    <nav class="toc" data-spy>
+      <ol><li><a href="#objectif">Objectif</a></li><li><a href="#ce-qui-est-en-place-12-au-15-decembre-2026">Ce qui est en place (12 au 15 décembre 2026)</a></li><li><a href="#architecture-actuelle">Architecture actuelle</a></li><li><a href="#tests-et-detections">Tests et détections</a></li><li><a href="#ce-que-jen-retiens">Ce que j&#x27;en retiens</a></li><li><a href="#prochaines-etapes">Prochaines étapes</a></li></ol>
+    </nav>
+  </aside>
+  
+</div>
+
+
+<section class="section section--alt" aria-labelledby="h-related"><div class="wrap">
+  <div class="section-head"><h2 id="h-related"><span class="mono">+</span>Autres expérimentations</h2></div>
+  <ul class="card-grid"><li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">01</span>
+      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
+    </div>
+    <h3 class="card__title"><a href="/laboratoire/architecture-reseau-securisee-sur-microsoft-azure/">Architecture réseau sécurisée sur Microsoft Azure</a></h3>
+    <p class="card__text">Conception et sécurisation d&#x27;une architecture réseau cloud sur Microsoft Azure : segmentation, contrôle des accès et règles de filtrage.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/microsoft-azure/">Microsoft Azure</a></li><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/architectures-reseaux/">Architectures réseaux</a></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Microsoft Azure</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+<li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">02</span>
+      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
+    </div>
+    <h3 class="card__title"><a href="/laboratoire/durcissement-dun-serveur-linux-selon-lanssi/">Durcissement d&#x27;un serveur Linux selon l&#x27;ANSSI</a></h3>
+    <p class="card__text">Mise en œuvre et automatisation des bonnes pratiques de sécurisation d&#x27;un serveur Linux selon les recommandations de l&#x27;ANSSI.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/administration-et-durcissement-linux/">Administration et durcissement Linux</a></li><li><a class="tag" href="/competences/automatisation/">Automatisation</a></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Linux</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+<li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">03</span>
+      <span class="status status--ok"><span class="status__dot" aria-hidden="true"></span>Terminé</span>
+    </div>
+    <h3 class="card__title"><a href="/laboratoire/deployer-une-machine-virtuelle-et-une-base-azure-sql-travaux-pratiques-az-900/">Déployer une machine virtuelle et une base Azure SQL (travaux pratiques AZ-900)</a></h3>
+    <p class="card__text">Déploiement guidé d&#x27;une VM Windows Server et d&#x27;une base Azure SQL serverless sur Azure, avec les choix de configuration, de coût et de sécurité associés.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/microsoft-azure/">Microsoft Azure</a></li><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/microsoft-defender-pour-le-cloud/">Microsoft Defender pour le cloud</a></li><li><a class="tag" href="/competences/azure-sql-database/">Azure SQL Database</a></li><li><span class="tag">+1</span></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Microsoft Azure (portail), Windows Server 2025, Azure SQL Database</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+</ul>
+</div></section>
+
+
+<section class="cta-band" aria-labelledby="h-cta"><div class="wrap cta-band__inner">
+  <div><h2 id="h-cta">Un projet, une opportunité, une question ?</h2><p class="muted">Ouvert aux opportunités et collaborations en cybersécurité / GRC</p></div>
+  <div class="btn-row"><a class="btn btn--primary" href="/contact/">Me contacter</a><a class="btn" href="https://www.linkedin.com/in/jordan-mukam-talla" rel="me noopener" target="_blank">LinkedIn</a></div>
+</div></section>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>© 2026 Jordan Mukam Talla</span>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/jordan-mukam-talla" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/Jordantalla" rel="me noopener" target="_blank">GitHub</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        
+      </ul>
+    </div>
+  </footer>
+
+  <dialog class="palette" id="palette" aria-label="Recherche" data-index="/recherche.json">
+    <div class="palette__box">
+      <label for="palette-input" class="visually-hidden">Rechercher un projet, une compétence ou un article</label>
+      <input id="palette-input" class="palette__input" type="search" placeholder="Rechercher un projet, une compétence, un article…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-results">
+      <ul id="palette-results" class="palette__results" role="listbox" aria-label="Résultats"></ul>
+      <div class="palette__foot mono"><span>↑ ↓ naviguer</span><span>Entrée ouvrir</span><span>Échap fermer</span></div>
+    </div>
+  </dialog>
+  <script src="/static/js/site.js" defer></script>
+</body>
+</html>

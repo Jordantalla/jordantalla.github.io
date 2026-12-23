@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; connect-src &#x27;self&#x27; https://formspree.io; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27; https://formspree.io">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Gestionnaire de disques · Jordan Mukam Talla</title>
+  
+  
+  <meta name="description" content="Outil Windows pour visualiser les disques, modifier les partitions sans perte de données et libérer de l&#x27;espace en déplaçant des dossiers vers un autre disque.">
+  <meta property="og:title" content="Gestionnaire de disques">
+  <meta property="og:description" content="Outil Windows pour visualiser les disques, modifier les partitions sans perte de données et libérer de l&#x27;espace en déplaçant des dossiers vers un autre disque.">
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jordan Mukam Talla">
+  <meta property="og:url" content="https://jordantalla.github.io/projets/gestionnaire-de-disques/">
+  <meta property="og:locale" content="fr_FR">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jordantalla.github.io/projets/gestionnaire-de-disques/">
+  
+  <meta name="theme-color" content="#0A0A0C">
+  <link rel="preload" href="/static/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="stylesheet" href="/static/css/prose.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0A0C'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23DC2626'/%3E%3C/svg%3E">
+  
+</head>
+<body data-mermaid="">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>Jordan Mukam Talla</span>
+      </a>
+      <nav class="nav" id="site-nav" aria-label="Navigation principale">
+        <ul class="nav__list">
+          
+          <li><a class="nav__link" href="/a-propos/" ><span class="mono">01</span>À propos</a></li>
+          
+          <li><a class="nav__link" href="/competences/" ><span class="mono">02</span>Compétences</a></li>
+          
+          <li><a class="nav__link" href="/projets/" aria-current=page><span class="mono">03</span>Projets</a></li>
+          
+          <li><a class="nav__link" href="/laboratoire/" ><span class="mono">04</span>Laboratoire</a></li>
+          
+          <li><a class="nav__link" href="/publications/" ><span class="mono">05</span>Publications</a></li>
+          
+          <li><a class="nav__link" href="/contact/" ><span class="mono">06</span>Contact</a></li>
+          
+        </ul>
+      </nav>
+      <button type="button" class="search-trigger" data-search-open aria-haspopup="dialog" aria-controls="palette" aria-label="Rechercher (Ctrl+K)">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="search-trigger__label">Rechercher</span><span class="kbd" aria-hidden="true">Ctrl K</span>
+      </button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+    
+<header class="page-head hero--grid"><div class="wrap">
+  <nav class="breadcrumb mono" aria-label="Fil d'Ariane"><a href="/projets/">Projets</a><span aria-hidden="true">/</span><span>Gestionnaire de disques</span></nav>
+  
+  <h1>Gestionnaire de disques</h1>
+  <p class="page-head__lead">Outil Windows pour visualiser les disques, modifier les partitions sans perte de données et libérer de l&#x27;espace en déplaçant des dossiers vers un autre disque.</p>
+  <dl class="facts">
+    <div><dt class="mono">Statut</dt><dd><span class="status status--exp"><span class="status__dot" aria-hidden="true"></span>Expérimental</span></dd></div>
+    <div><dt class="mono">Domaine</dt><dd>Réseaux, Cloud &amp; Infrastructures</dd></div>
+    <div><dt class="mono">Compétences</dt><dd><ul class="tags"><li><a class="tag" href="/competences/powershell/">PowerShell</a></li><li><a class="tag" href="/competences/automatisation/">Automatisation</a></li></ul></dd></div>
+    <div><dt class="mono">Mise à jour</dt><dd>décembre 2026</dd></div>
+  </dl>
+  
+</div></header>
+
+<div class="wrap dossier">
+  <nav class="dossier__nav" aria-label="Sommaire du projet" data-spy>
+    <ol>
+      <li><a href="#context"><span class="mono">01</span>Contexte</a></li><li><a href="#problem"><span class="mono">02</span>Problématique</a></li><li><a href="#objectives"><span class="mono">03</span>Objectifs</a></li><li><a href="#methodology"><span class="mono">04</span>Méthodologie</a></li><li><a href="#technologies"><span class="mono">05</span>Technologies</a></li><li><a href="#architecture"><span class="mono">06</span>Architecture</a></li><li><a href="#achievements"><span class="mono">07</span>Réalisations</a></li><li><a href="#roadmap"><span class="mono">08</span>Évolutions</a></li>
+      <li><a href="#liens"><span class="mono">09</span>Liens</a></li>
+    </ol>
+  </nav>
+  <div>
+    
+    <section class="dossier__section" id="context" aria-labelledby="h-context">
+      <h2 id="h-context"><span class="mono">01</span>Contexte</h2>
+      <div class="prose"><p>Quand le disque système est plein alors qu'un autre disque a de la place, les outils intégrés de Windows obligent à manipuler les partitions à la main, avec un vrai risque de perte de données. MVP à usage personnel, réalisé le 23 décembre 2026 (licence MIT).</p></div>
+      
+    </section>
+    
+    <section class="dossier__section" id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem"><span class="mono">02</span>Problématique</h2>
+      <div class="prose"><p>Agir sur des partitions et déplacer des données système sans jamais effacer de données existantes, y compris en cas d'interruption au milieu d'une opération.</p></div>
+      
+    </section>
+    
+    <section class="dossier__section" id="objectives" aria-labelledby="h-objectives">
+      <h2 id="h-objectives"><span class="mono">03</span>Objectifs</h2>
+      <div class="prose"><ul>
+<li>Créer, étendre ou réduire un volume, et changer une lettre de lecteur, en toute sécurité</li>
+<li>Donner l'espace d'un disque à un autre en déplaçant des dossiers, de façon transparente pour les applications</li>
+<li>Aucune installation : uniquement ce que fournit Windows 10 et 11</li>
+</ul></div>
+      
+    </section>
+    
+    <section class="dossier__section" id="methodology" aria-labelledby="h-methodology">
+      <h2 id="h-methodology"><span class="mono">04</span>Méthodologie</h2>
+      <div class="prose"><p>Périmètre volontairement restreint (pas de suppression, de reformatage ni de conversion de partition), règles métier séparées de l'accès au matériel pour pouvoir les tester, mode démonstration avec des disques fictifs, et test d'intégration sur un disque virtuel temporaire.</p></div>
+      
+    </section>
+    
+    <section class="dossier__section" id="technologies" aria-labelledby="h-technologies">
+      <h2 id="h-technologies"><span class="mono">05</span>Technologies</h2>
+      <div class="prose"><ul>
+<li><strong>Windows PowerShell 5.1</strong> et <strong>WPF</strong> (interface)</li>
+<li>Module Windows <code>Storage</code> pour l'accès aux disques</li>
+<li><strong>C#</strong> pour les opérations sur fichiers du déplacement de dossiers</li>
+<li>Tests <strong>Pester</strong></li>
+</ul>
+<p>Choix justifié : PowerShell et WPF sont fournis avec Windows, contrairement au SDK .NET ou à Python.</p></div>
+      
+    </section>
+    
+    <section class="dossier__section" id="architecture" aria-labelledby="h-architecture">
+      <h2 id="h-architecture"><span class="mono">06</span>Architecture</h2>
+      <div class="prose"><ul>
+<li><code>DiskPlan</code> : règles et validations, sans accès au matériel</li>
+<li><code>DiskStore</code> : seul module qui lit et modifie les disques</li>
+<li><code>FolderMove</code> : déplacement de dossiers (copie, vérification octet par octet, jonction NTFS)</li>
+<li><code>DemoStore</code> : disques fictifs ; <code>Interface</code> : fenêtre WPF, opérations en tâche de fond</li>
+</ul></div>
+      
+    </section>
+    
+    <section class="dossier__section" id="achievements" aria-labelledby="h-achievements">
+      <h2 id="h-achievements"><span class="mono">07</span>Réalisations</h2>
+      <div class="prose"><ul>
+<li>Lecture seule par défaut : les droits administrateur ne sont demandés que pour modifier</li>
+<li>Partitions EFI, réservée, de récupération et de type inconnu verrouillées</li>
+<li>Aperçu et confirmation avant chaque opération, et disque relu juste avant d'agir : si sa disposition a changé, l'opération est refusée</li>
+<li>Déplacement de dossiers vérifié octet par octet, chaque étape enregistrée avant d'être exécutée, avec « Réparer » et « Remettre en place » après une coupure</li>
+<li>Refus des dossiers sensibles (Windows, programmes, OneDrive, fichiers chiffrés EFS…)</li>
+<li>Journal local, aucune donnée envoyée sur Internet</li>
+</ul></div>
+      
+    </section>
+    
+    <section class="dossier__section" id="roadmap" aria-labelledby="h-roadmap">
+      <h2 id="h-roadmap"><span class="mono">08</span>Évolutions</h2>
+      <div class="prose"><ul>
+<li>Signer les scripts (aujourd'hui non signés, et exécutés en administrateur)</li>
+<li>Fournir un exécutable unique</li>
+<li>Suite à préciser</li>
+</ul></div>
+      
+    </section>
+    
+    
+    <section class="dossier__section" id="liens" aria-labelledby="h-liens">
+      <h2 id="h-liens"><span class="mono">09</span>Liens</h2>
+      <ul class="link-list">
+        <li><a class="link-arrow" href="https://github.com/Jordantalla/gestionnaire-disques" rel="noopener" target="_blank">Dépôt de code</a></li>
+        
+        
+      </ul>
+    </section>
+    
+  </div>
+</div>
+
+<section class="section section--alt" aria-labelledby="h-others"><div class="wrap">
+  <div class="section-head"><h2 id="h-others"><span class="mono">+</span>Autres projets</h2><a class="link-arrow" href="/projets/">Tous les projets</a></div>
+  <ul class="card-grid"><li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">01</span>
+      <span class="status status--ok"><span class="status__dot" aria-hidden="true"></span>En production / terminé</span>
+    </div>
+    <h3 class="card__title"><a href="/projets/plateforme-web-personnelle-securisee/">Plateforme web personnelle sécurisée</a></h3>
+    <p class="card__text">Le site que vous consultez : un portfolio administrable, conçu et sécurisé de bout en bout, publié gratuitement en pages statiques.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/python/">Python</a></li><li><a class="tag" href="/competences/applications-web/">Applications web</a></li><li><a class="tag" href="/competences/automatisation/">Automatisation</a></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Développement &amp; Data</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+<li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">02</span>
+      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En développement</span>
+    </div>
+    <h3 class="card__title"><a href="/projets/grc-hub/">GRC-HUB</a></h3>
+    <p class="card__text">Plateforme personnelle de gestion des risques cyber, avec une orientation EBIOS Risk Manager et GRC.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/ebios-risk-manager/">EBIOS Risk Manager</a></li><li><a class="tag" href="/competences/isoiec-27001/">ISO/IEC 27001</a></li><li><a class="tag" href="/competences/appreciation-et-traitement-des-risques/">Appréciation et traitement des risques</a></li><li><a class="tag" href="/competences/python/">Python</a></li><li><span class="tag">+2</span></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Gestion des Risques &amp; Référentiels</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+<li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">03</span>
+      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En développement</span>
+    </div>
+    <h3 class="card__title"><a href="/projets/cv-strategist/">CV Strategist</a></h3>
+    <p class="card__text">Application de bureau Windows pour concevoir, cibler et suivre ses CV à partir d&#x27;un profil maître, sans jamais inventer d&#x27;information. Local-first, sans IA.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/sql/">SQL</a></li><li><a class="tag" href="/competences/applications-web/">Applications web</a></li><li><a class="tag" href="/competences/typescript-et-react/">TypeScript et React</a></li><li><a class="tag" href="/competences/rust/">Rust</a></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Développement &amp; Data</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+</ul>
+</div></section>
+
+
+<section class="cta-band" aria-labelledby="h-cta"><div class="wrap cta-band__inner">
+  <div><h2 id="h-cta">Ce projet vous parle ?</h2><p class="muted">Échangeons sur vos besoins en gouvernance, risques ou conformité.</p></div>
+  <div class="btn-row"><a class="btn btn--primary" href="/contact/">Me contacter</a><a class="btn" href="https://www.linkedin.com/in/jordan-mukam-talla" rel="me noopener" target="_blank">LinkedIn</a></div>
+</div></section>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <span>© 2026 Jordan Mukam Talla</span>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/jordan-mukam-talla" rel="me noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://github.com/Jordantalla" rel="me noopener" target="_blank">GitHub</a></li>
+        
+        <li><a href="/contact/">Contact</a></li>
+        
+      </ul>
+    </div>
+  </footer>
+
+  <dialog class="palette" id="palette" aria-label="Recherche" data-index="/recherche.json">
+    <div class="palette__box">
+      <label for="palette-input" class="visually-hidden">Rechercher un projet, une compétence ou un article</label>
+      <input id="palette-input" class="palette__input" type="search" placeholder="Rechercher un projet, une compétence, un article…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="palette-results">
+      <ul id="palette-results" class="palette__results" role="listbox" aria-label="Résultats"></ul>
+      <div class="palette__foot mono"><span>↑ ↓ naviguer</span><span>Entrée ouvrir</span><span>Échap fermer</span></div>
+    </div>
+  </dialog>
+  <script src="/static/js/site.js" defer></script>
+</body>
+</html>
