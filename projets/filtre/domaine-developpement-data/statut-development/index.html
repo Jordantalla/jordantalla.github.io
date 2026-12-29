@@ -58,7 +58,7 @@
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <span class="search-trigger__label">Rechercher</span><span class="kbd" aria-hidden="true">Ctrl K</span>
       </button>
-      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path class="menu-toggle__open" d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="menu-toggle__close" d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Menu</button>
     </div>
   </header>
 
@@ -81,13 +81,11 @@
       <span class="filter-group__label mono">Statut</span>
       <a class="chip" href="/projets/filtre/domaine-developpement-data/" >Tous</a>
       
-      <a class="chip" href="/projets/filtre/domaine-developpement-data/statut-production/" >En production / terminé</a>
+      <a class="chip" href="/projets/filtre/domaine-developpement-data/statut-production/" >En production / terminé <span class="chip__n">2</span></a>
       
-      <a class="chip" href="/projets/filtre/domaine-developpement-data/statut-development/" aria-current="true">En développement</a>
+      <a class="chip" href="/projets/filtre/domaine-developpement-data/statut-development/" aria-current="true">En développement <span class="chip__n">2</span></a>
       
-      <a class="chip" href="/projets/filtre/domaine-developpement-data/statut-experimental/" >Expérimental</a>
-      
-      <a class="chip" href="/projets/filtre/domaine-developpement-data/statut-archived/" >Archivé</a>
+      <a class="chip" href="/projets/filtre/domaine-developpement-data/statut-experimental/" >Expérimental <span class="chip__n">1</span></a>
       
     </div>
     
@@ -105,9 +103,10 @@
     
   </div>
   
-  <ul class="card-grid">
+  <ul class="card-grid card-grid--bento">
     <li class="card">
-  
+  <div class="card__art"><svg class="art" viewBox="0 0 320 120" aria-hidden="true" focusable="false"><rect class="art-l" x="76" y="22" width="64" height="82" rx="4"/><path class="art-l" d="M88 40h26M88 52h40M88 62h40M88 72h30M88 88h18"/><rect class="art-p" x="168" y="14" width="76" height="96" rx="4"/><circle class="art-a" cx="186" cy="34" r="8"/><path class="art-l" d="M202 30h30M202 39h20M180 56h52M180 66h52M180 76h40"/><path class="art-a" d="M180 92l6 6 12-12"/><path class="art-t" d="M146 62h14m0 0-5-5m5 5-5 5"/></svg>
+</div>
   <div class="card__body">
     <div class="card__top">
       <span class="mono card__kind">01</span>
@@ -117,7 +116,7 @@
     <p class="card__text">Application de bureau Windows pour concevoir, cibler et suivre ses CV à partir d&#x27;un profil maître, sans jamais inventer d&#x27;information. Local-first, sans IA.</p>
     <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/sql/">SQL</a></li><li><a class="tag" href="/competences/applications-web/">Applications web</a></li><li><a class="tag" href="/competences/typescript-et-react/">TypeScript et React</a></li><li><a class="tag" href="/competences/rust/">Rust</a></li></ul>
     <div class="card__foot">
-      <span class="mono muted">Développement &amp; Data</span>
+      <span class="mono muted card__meta">Développement &amp; Data</span>
       <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
     </div>
   </div>

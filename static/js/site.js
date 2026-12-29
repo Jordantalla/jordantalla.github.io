@@ -6,10 +6,17 @@
   var toggle = document.querySelector("[data-menu-toggle]");
   var nav = document.getElementById("site-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.getAttribute("data-open") === "true";
-      nav.setAttribute("data-open", String(!open));
-      toggle.setAttribute("aria-expanded", String(!open));
+    var setMenu = function (open) {
+      nav.setAttribute("data-open", String(open));
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    var isOpen = function () { return nav.getAttribute("data-open") === "true"; };
+    toggle.addEventListener("click", function () { setMenu(!isOpen()); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen()) { setMenu(false); toggle.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (isOpen() && !nav.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
     });
   }
 
