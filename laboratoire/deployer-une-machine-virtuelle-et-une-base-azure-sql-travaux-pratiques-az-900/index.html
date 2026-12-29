@@ -72,8 +72,8 @@
   <div class="article-meta mono">
     <span class="status status--ok"><span class="status__dot" aria-hidden="true"></span>Terminé</span>
     <span>23 décembre 2026</span>
-    <span>Microsoft Azure (portail), Windows Server 2025, Azure SQL Database</span>
-    <span>2 min de lecture</span>
+    <span>Microsoft Azure (portail), Windows Server 2025, IIS, Azure SQL Database, DBeaver</span>
+    <span>3 min de lecture</span>
   </div>
   <ul class="tags mt-4"><li><a class="tag" href="/competences/microsoft-azure/">Microsoft Azure</a></li><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/microsoft-defender-pour-le-cloud/">Microsoft Defender pour le cloud</a></li><li><a class="tag" href="/competences/azure-sql-database/">Azure SQL Database</a></li><li><a class="tag" href="/competences/sql/">SQL</a></li></ul>
 </div></header>
@@ -90,6 +90,9 @@
 <li>Déploiement validé via l'assistant « Vérifier + créer ».</li>
 </ul>
 <p><img loading="lazy" alt="Création de la VM sur le portail Azure : France Central, Windows Server 2025, taille Standard_F1as_v7, port RDP 3389 ouvert et avertissement d'Azure sur cette exposition." src="/media/library/2026/12/azure-vm-configuration.png"></p>
+<p>Une fois la VM démarrée, connexion en Bureau à distance et vérification dans <strong>Server Manager</strong> :
+le rôle serveur web <strong>IIS</strong> est installé.</p>
+<p><img loading="lazy" alt="Server Manager ouvert à distance sur la VM Azure : le rôle IIS apparaît dans la liste des rôles du serveur." src="/media/library/2026/12/azure-vm-server-manager-iis.png"></p>
 <h2 id="2-base-de-donnees-azure-sql-23-decembre-2026">2. Base de données Azure SQL (23 décembre 2026)</h2>
 <ul>
 <li>Nouveau serveur logique et base SQL dans un groupe de ressources séparé, région France Central.</li>
@@ -103,6 +106,8 @@
 </ul>
 <p><img loading="lazy" alt="Récapitulatif de la base Azure SQL : serverless Gen5 1 vCore, 32 Go, sauvegarde redondante localement, TLS 1.2 minimum et chiffrement transparent des données." src="/media/library/2026/12/azure-sql-verification.png"></p>
 <p><img loading="lazy" alt="Vue d'ensemble de la base Azure SQL déployée : en ligne, France Central, serverless Gen5 1 vCore, pause automatique après une heure, étiquette tp : az900." src="/media/library/2026/12/azure-sql-apercu.png"></p>
+<p>Connexion à la base depuis mon poste avec le client SQL <strong>DBeaver</strong>, pour l'explorer en dehors du portail Azure.</p>
+<p><img loading="lazy" alt="Base Azure SQL ouverte dans DBeaver : schémas, déclencheurs, sécurité et administration ; adresse du serveur masquée." src="/media/library/2026/12/azure-sql-dbeaver.png"></p>
 <h2 id="points-de-vigilance-securite-retenus">Points de vigilance sécurité retenus</h2>
 <ul>
 <li>L'ouverture du port RDP à toutes les adresses IP n'est acceptable que pour un test court.
@@ -110,6 +115,8 @@
   ou l'accès juste-à-temps de <strong>Microsoft Defender pour le cloud</strong>.</li>
 <li>Pour la base SQL : privilégier l'authentification <strong>Microsoft Entra ID</strong> à l'authentification SQL seule,
   et un point de terminaison privé plutôt que l'accès public.</li>
+<li>Pour se connecter depuis un poste, n'autoriser que son adresse IP dans le pare-feu du serveur SQL,
+  puis retirer la règle après le TP.</li>
 <li>Configurer l'arrêt automatique de la VM et des alertes de coût sur l'abonnement.</li>
 </ul></article>
   
@@ -132,6 +139,22 @@
       <span class="mono card__kind">01</span>
       <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
     </div>
+    <h3 class="card__title"><a href="/laboratoire/azure-functions-powershell-et-filtrage-reseau-travaux-pratiques-az-900-suite/">Azure Functions, PowerShell et filtrage réseau (travaux pratiques AZ-900, suite)</a></h3>
+    <p class="card__text">Suite des travaux pratiques AZ-900 : une application serverless, la gestion des ressources Azure en ligne de commande et un test de filtrage du trafic sortant.</p>
+    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/microsoft-azure/">Microsoft Azure</a></li><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/architectures-reseaux/">Architectures réseaux</a></li><li><a class="tag" href="/competences/powershell/">PowerShell</a></li></ul>
+    <div class="card__foot">
+      <span class="mono muted">Microsoft Azure, Azure Functions 4.0, PowerShell 7 (module Az), Windows Server</span>
+      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
+    </div>
+  </div>
+</li>
+<li class="card">
+  
+  <div class="card__body">
+    <div class="card__top">
+      <span class="mono card__kind">02</span>
+      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
+    </div>
     <h3 class="card__title"><a href="/laboratoire/architecture-reseau-securisee-sur-microsoft-azure/">Architecture réseau sécurisée sur Microsoft Azure</a></h3>
     <p class="card__text">Conception et sécurisation d&#x27;une architecture réseau cloud sur Microsoft Azure : segmentation, contrôle des accès et règles de filtrage.</p>
     <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/microsoft-azure/">Microsoft Azure</a></li><li><a class="tag" href="/competences/securite-cloud/">Sécurité cloud</a></li><li><a class="tag" href="/competences/architectures-reseaux/">Architectures réseaux</a></li></ul>
@@ -145,7 +168,7 @@
   
   <div class="card__body">
     <div class="card__top">
-      <span class="mono card__kind">02</span>
+      <span class="mono card__kind">03</span>
       <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
     </div>
     <h3 class="card__title"><a href="/laboratoire/construire-un-lab-blue-team-soc-sur-virtualbox/">Construire un lab Blue Team / SOC sur VirtualBox</a></h3>
@@ -153,22 +176,6 @@
     <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/architectures-reseaux/">Architectures réseaux</a></li><li><a class="tag" href="/competences/administration-et-durcissement-linux/">Administration et durcissement Linux</a></li></ul>
     <div class="card__foot">
       <span class="mono muted">VirtualBox, Windows 10, Windows Server, Ubuntu 22.04, Kali Linux</span>
-      <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
-    </div>
-  </div>
-</li>
-<li class="card">
-  
-  <div class="card__body">
-    <div class="card__top">
-      <span class="mono card__kind">03</span>
-      <span class="status status--progress"><span class="status__dot" aria-hidden="true"></span>En cours</span>
-    </div>
-    <h3 class="card__title"><a href="/laboratoire/durcissement-dun-serveur-linux-selon-lanssi/">Durcissement d&#x27;un serveur Linux selon l&#x27;ANSSI</a></h3>
-    <p class="card__text">Mise en œuvre et automatisation des bonnes pratiques de sécurisation d&#x27;un serveur Linux selon les recommandations de l&#x27;ANSSI.</p>
-    <ul class="tags card__tags" aria-label="Compétences"><li><a class="tag" href="/competences/administration-et-durcissement-linux/">Administration et durcissement Linux</a></li><li><a class="tag" href="/competences/automatisation/">Automatisation</a></li></ul>
-    <div class="card__foot">
-      <span class="mono muted">Linux</span>
       <span class="card__cta mono" aria-hidden="true">Voir le détail →</span>
     </div>
   </div>
